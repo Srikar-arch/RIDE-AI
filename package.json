@@ -1,0 +1,12 @@
+{
+  "name": "ryde-ai",
+  "version": "1.0.0",
+  "description": "RYDE AI — Production-ready AI-powered ride aggregator",
+  "scripts": {
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "dev:client": "cd client && node /usr/local/lib/node_modules/npm/bin/node_modules/.bin/vite",
+    "dev:server": "cd server && node index.js",
+    "start": "node -e \"const {spawn}=require('child_process'); const opts={env:{...process.env,PATH:'/usr/local/bin:'+process.env.PATH},stdio:'inherit'}; spawn('/usr/local/bin/node',['index.js'],{...opts,cwd:__dirname+'/server'}); spawn('/usr/local/bin/node',['node_modules/.bin/vite','--host'],{...opts,cwd:__dirname+'/client'})\""
+  },
+  "private": true
+}
