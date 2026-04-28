@@ -13,6 +13,7 @@ const PROVIDER_COLORS = {
 export default function ResultsScreen({ onNavigate }) {
   const {
     compareResults, priority, pickup, destination,
+    pickupCoords, destCoords,
     setPrimaryRide, setBackupRide, setBookingStatus,
     user, showAlert,
   } = useApp();
@@ -38,23 +39,32 @@ export default function ResultsScreen({ onNavigate }) {
   const handleBookBoth = async () => {
     setBooking(true);
     try {
-      const result = await bookRide({
-        primaryRideId: primary.id,
-        backupRideId: backup?.id,
-        userId: user?.id,
-        pickup, destination,
+      const res = await fetch('/api/bookings', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${user?.token}`
+        },
+        body: JSON.stringify({ 
+          ride: primary, 
+          pickup,
+          destination,
+          pickupCoords, 
+          destCoords 
+        })
       });
-
-      const enrichedPrimary = { ...primary, bookingId: result.bookingId, status: 'booked' };
-      const enrichedBackup  = backup ? { ...backup, bookingId: result.bookingId, status: 'backup' } : null;
-
-      setPrimaryRide(enrichedPrimary);
-      setBackupRide(enrichedBackup);
-      setBookingStatus('booked');
-      showAlert({ type: 'success', message: '🎉 Both rides booked! Navigate to Track.', autoDismiss: 3000 });
-      onNavigate('track');
-    } catch {
-      showAlert({ type: 'error', message: 'Booking failed. Please retry.', autoDismiss: 3000 });
+      const data = await res.json();
+      
+      if (data.success) {
+        setPrimaryRide(data.booking);
+        setBookingStatus('tracking');
+        showAlert({ type: 'success', message: '🎉 Ryde Booked! Rider is on the way.', autoDismiss: 4000 });
+        onNavigate('track');
+      } else {
+        throw new Error(data.error || 'Booking failed');
+      }
+    } catch (err) {
+      showAlert({ type: 'error', message: err.message, autoDismiss: 3000 });
     }
     setBooking(false);
     setShowConfirm(false);

@@ -19,7 +19,7 @@ const STEPS = [
     num: 3,
     icon: '🤖',
     title: 'Compare All Rides',
-    desc: 'Tap "Compare Rides" and RYDE AI instantly fetches prices from Uber, Ola, and Rapido. Ranked by your priority.',
+    desc: 'Tap "Compare Rides" and Ryde instantly fetches prices from Uber, Ola, and Rapido. Ranked by your priority.',
     tip: 'Tip: Compare before surge prices increase!',
   },
   {
@@ -73,7 +73,7 @@ export default function HowToUse({ onBack }) {
           }}
         >
           <div style={{ fontSize:'2.5rem', marginBottom:8 }}>🚀</div>
-          <h3 style={{ marginBottom:6 }}>RYDE AI in 6 Steps</h3>
+          <h3 style={{ marginBottom:6 }}>Ryde in 6 Steps</h3>
           <p style={{ fontSize:'0.8rem', color:'var(--text-secondary)' }}>
             Designed to be simple for everyone, including seniors.
           </p>
@@ -120,7 +120,7 @@ export default function HowToUse({ onBack }) {
             🔥 Why Double Booking?
           </div>
           <p style={{ fontSize:'0.8rem', color:'var(--text-secondary)', lineHeight:1.7 }}>
-            Drivers sometimes cancel last-minute. With RYDE AI's Double Booking System, you always have a backup
+            Drivers sometimes cancel last-minute. With Ryde's Double Booking System, you always have a backup
             ready. <strong>You</strong> decide when to cancel or activate it. No algorithm decides for you.
           </p>
         </motion.div>

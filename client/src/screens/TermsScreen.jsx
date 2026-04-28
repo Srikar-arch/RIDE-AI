@@ -9,7 +9,7 @@ const SECTIONS = [
       'Ensure your pickup and destination details are accurate before confirming.',
       'Report any issues with drivers immediately through in-app support.',
       'Do not share your OTP with anyone other than your verified driver.',
-      'RYDE AI is a ride aggregation platform — actual rides are operated by Uber, Ola, and Rapido.',
+      'Ryde is a ride aggregation platform — actual rides are operated by Uber, Ola, and Rapido.',
     ],
   },
   {
@@ -17,7 +17,7 @@ const SECTIONS = [
     icon: '🔒',
     content: [
       'The Double Booking System books a Primary and a Backup ride simultaneously.',
-      'RYDE AI will NEVER automatically cancel or activate any ride on your behalf.',
+      'Ryde will NEVER automatically cancel or activate any ride on your behalf.',
       'You receive a popup prompt for every action requiring confirmation.',
       'If you cancel the backup after the primary is confirmed, platform-level cancellation fees may apply.',
       'Keeping both rides active beyond 2 minutes may incur fees from the ride provider.',
@@ -31,7 +31,7 @@ const SECTIONS = [
       'Uber: ₹50 cancellation fee after the free window.',
       'Ola: ₹50 cancellation fee; reduced if driver is delayed.',
       'Rapido: ₹30 cancellation fee for bike/auto after free window.',
-      'RYDE AI does not charge any platform cancellation fee.',
+      'Ryde does not charge any platform cancellation fee.',
       'Refunds for paid fares are processed by the respective provider within 5-7 business days.',
     ],
   },
@@ -51,9 +51,9 @@ const SECTIONS = [
     title: '5. Platform Disclaimer',
     icon: '⚖️',
     content: [
-      'RYDE AI aggregates third-party ride services and is not responsible for driver behavior.',
+      'Ryde aggregates third-party ride services and is not responsible for driver behavior.',
       'Fares displayed are estimates and may vary at the time of actual billing.',
-      'RYDE AI is not liable for delays caused by traffic, weather, or provider-side cancellations.',
+      'Ryde is not liable for delays caused by traffic, weather, or provider-side cancellations.',
       'For disputes regarding fares or driver conduct, contact the respective ride provider.',
     ],
   },
@@ -85,7 +85,7 @@ export default function TermsScreen({ onBack }) {
             fontSize:'0.82rem', color:'var(--text-secondary)', lineHeight:1.7,
           }}
         >
-          Welcome to RYDE AI. By using our app, you agree to these Terms & Conditions.
+          Welcome to Ryde. By using our app, you agree to these Terms & Conditions.
           Please read them carefully. We've written them in plain language for everyone to understand.
         </motion.div>
 
@@ -122,7 +122,7 @@ export default function TermsScreen({ onBack }) {
           transition={{ delay:0.5 }}
           style={{ textAlign:'center', padding:'16px', fontSize:'0.75rem', color:'var(--text-muted)' }}
         >
-          © 2026 RYDE AI. All rights reserved.<br />
+          © 2026 Ryde. All rights reserved.<br />
           Questions? Email us at support@rydeai.app
         </motion.div>
 

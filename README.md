@@ -1,8 +1,8 @@
-# RYDE AI 🚀
+# Ryde 🚀
 
-**RYDE AI** is a premium, AI-powered ride-hailing aggregator designed to simplify travel by comparing prices and ETAs across multiple providers (Uber, Ola, Rapido) in real-time. Built with a sleek glassmorphism design and robust backend security.
+**Ryde** is a premium, AI-powered ride-hailing aggregator designed to simplify travel by comparing prices and ETAs across multiple providers (Uber, Ola, Rapido) in real-time. Built with a sleek glassmorphism design and robust backend security.
 
-![RYDE AI Logo](https://img.shields.io/badge/RYDE-AI-blueviolet?style=for-the-badge&logo=appveyor)
+![Ryde Logo](https://img.shields.io/badge/Ryde-blueviolet?style=for-the-badge&logo=appveyor)
 
 ## ✨ Key Features
 

@@ -1,5 +1,5 @@
 // =============================================
-// RYDE AI — Mock Ride Provider Data Layer
+// Ryde — Mock Ride Provider Data Layer
 // Simulates Uber, Ola, Rapido APIs
 // =============================================
 
@@ -7,7 +7,7 @@ const PROVIDER_CONFIG = {
   uber: {
     name: 'Uber',
     logo: '⚫',
-    fares: { car: { base:55, perKm:16, perMin:1.8 }, auto: { base:0, perKm:0, perMin:0 }, bike: { base:0, perKm:0, perMin:0 } },
+    fares: { car: { base: 55, perKm: 16, perMin: 1.8 }, auto: { base: 0, perKm: 0, perMin: 0 }, bike: { base: 0, perKm: 0, perMin: 0 } },
     modes: ['car'],
     surgeRange: [1.0, 1.5],
     etaRange: [3, 12],
@@ -17,7 +17,7 @@ const PROVIDER_CONFIG = {
   ola: {
     name: 'Ola',
     logo: '🟢',
-    fares: { car: { base:45, perKm:13, perMin:1.4 }, auto: { base:25, perKm:9, perMin:1.0 }, bike: { base:20, perKm:7, perMin:0.8 } },
+    fares: { car: { base: 45, perKm: 13, perMin: 1.4 }, auto: { base: 25, perKm: 9, perMin: 1.0 }, bike: { base: 20, perKm: 7, perMin: 0.8 } },
     modes: ['car', 'auto', 'bike'],
     surgeRange: [1.0, 1.3],
     etaRange: [4, 15],
@@ -27,7 +27,7 @@ const PROVIDER_CONFIG = {
   rapido: {
     name: 'Rapido',
     logo: '🟡',
-    fares: { car: { base:40, perKm:12, perMin:1.2 }, auto: { base:20, perKm:8, perMin:0.9 }, bike: { base:15, perKm:6, perMin:0.7 } },
+    fares: { car: { base: 40, perKm: 12, perMin: 1.2 }, auto: { base: 20, perKm: 8, perMin: 0.9 }, bike: { base: 15, perKm: 6, perMin: 0.7 } },
     modes: ['car', 'auto', 'bike'],
     surgeRange: [1.0, 1.2],
     etaRange: [2, 8],
@@ -43,7 +43,7 @@ const DRIVER_NAMES = [
 ];
 
 const VEHICLE_TYPES = {
-  car:  ['Maruti Swift', 'Hyundai i20', 'Honda City', 'Toyota Etios', 'Tata Nexon'],
+  car: ['Maruti Swift', 'Hyundai i20', 'Honda City', 'Toyota Etios', 'Tata Nexon'],
   auto: ['TVS King', 'Bajaj RE', 'Piaggio Ape'],
   bike: ['Honda Activa', 'TVS Jupiter', 'Bajaj Pulsar', 'Royal Enfield Bullet'],
 };
@@ -55,7 +55,7 @@ function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function generateVehicleNo() {
   const states = ['TN', 'KA', 'MH', 'DL', 'AP', 'TS', 'KL'];
   const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  return `${pick(states)} ${randInt(10,99)} ${letters[randInt(0,22)]}${letters[randInt(0,22)]} ${randInt(1000,9999)}`;
+  return `${pick(states)} ${randInt(10, 99)} ${letters[randInt(0, 22)]}${letters[randInt(0, 22)]} ${randInt(1000, 9999)}`;
 }
 
 function getTrafficMultiplier() {
@@ -84,7 +84,7 @@ export function buildRideResults(providerId, mode, distance) {
   const vehicleType = pick(VEHICLE_TYPES[mode]);
 
   return {
-    id: `${providerId}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    id: `${providerId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     provider: providerId,
     providerName: config.name,
     logo: config.logo,

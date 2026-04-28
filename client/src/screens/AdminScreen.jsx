@@ -105,7 +105,7 @@ export default function AdminScreen({ onNavigate }) {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 style={{ fontSize: '2rem', fontWeight: 800, color: '#fff' }}>Admin Command Center 🛠️</h1>
-          <p style={{ color: 'var(--text-muted)' }}>Real-time monitoring of RYDE AI systems.</p>
+          <p style={{ color: 'var(--text-muted)' }}>Real-time monitoring of Ryde systems.</p>
         </div>
         <div style={{ display: 'flex', gap: '12px' }}>
           <button className="btn btn-secondary" onClick={() => {

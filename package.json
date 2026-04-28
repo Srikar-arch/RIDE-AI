@@ -1,7 +1,7 @@
 {
-  "name": "ryde-ai",
+  "name": "ryde",
   "version": "1.0.0",
-  "description": "RYDE AI — Production-ready AI-powered ride aggregator",
+  "description": "Ryde — Production-ready AI-powered ride aggregator",
   "scripts": {
     "install:all": "cd client && npm install && cd ../server && npm install",
     "dev:client": "cd client && node /usr/local/lib/node_modules/npm/bin/node_modules/.bin/vite",

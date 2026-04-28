@@ -72,7 +72,7 @@ export default function SplashScreen({ onDone }) {
           transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           style={{ position: 'relative', zIndex: 2 }}
         >
-          RYDE AI
+          Ryde
         </motion.h1>
 
         {/* Tagline */}

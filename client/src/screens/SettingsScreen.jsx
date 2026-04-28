@@ -19,7 +19,7 @@ export default function SettingsScreen({ onNavigate }) {
     <div className="page">
       <div className="page-header">
         <h2 style={{ marginBottom:4 }}>{t('settings')} ⚙️</h2>
-        <p style={{ fontSize:'0.8rem', color:'var(--text-muted)' }}>Personalize your RYDE AI experience</p>
+        <p style={{ fontSize:'0.8rem', color:'var(--text-muted)' }}>Personalize your Ryde experience</p>
       </div>
 
       <div className="page-content">
@@ -151,7 +151,7 @@ export default function SettingsScreen({ onNavigate }) {
           <motion.div variants={item}>
             <div className="glass-card" style={{ padding:16, textAlign:'center' }}>
               <div style={{ fontSize:'1.8rem', fontWeight:900, background:'var(--gradient-primary)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', marginBottom:4 }}>
-                RYDE AI
+                Ryde
               </div>
               <div style={{ fontSize:'0.75rem', color:'var(--text-muted)' }}>Version 1.0.0 · Production Build</div>
               <div style={{ fontSize:'0.7rem', color:'var(--text-muted)', marginTop:4 }}>Built with ❤️ for every rider</div>

@@ -14,10 +14,14 @@ export function AppProvider({ children }) {
   const [authStep, setAuthStep] = useState('phone'); // phone | otp | profile
 
   // Location
-  const [pickup, setPickup] = useState('');
-  const [destination, setDestination] = useState('');
-  const [pickupCoords, setPickupCoords] = useState(null);
-  const [destCoords, setDestCoords] = useState(null);
+  const [pickup, setPickup] = useState(() => sessionStorage.getItem('ryde-pickup') || '');
+  const [destination, setDestination] = useState(() => sessionStorage.getItem('ryde-destination') || '');
+  const [pickupCoords, setPickupCoords] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('ryde-pickup-coords')); } catch { return null; }
+  });
+  const [destCoords, setDestCoords] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('ryde-dest-coords')); } catch { return null; }
+  });
 
   // Ride preferences
   const [transportMode, setTransportMode] = useState('car');
@@ -29,9 +33,11 @@ export function AppProvider({ children }) {
   const [comparing, setComparing] = useState(false);
 
   // Current booking
-  const [primaryRide, setPrimaryRide] = useState(null);
+  const [primaryRide, setPrimaryRide] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem('ryde-primary-ride')); } catch { return null; }
+  });
   const [backupRide, setBackupRide] = useState(null);
-  const [bookingStatus, setBookingStatus] = useState(null); // null | 'booked' | 'tracking' | 'completed'
+  const [bookingStatus, setBookingStatus] = useState(() => sessionStorage.getItem('ryde-booking-status') || null);
 
   // Settings
   const [notifications, setNotifications] = useState(true);
@@ -49,6 +55,15 @@ export function AppProvider({ children }) {
     if (user) localStorage.setItem('ryde-user', JSON.stringify(user));
     else localStorage.removeItem('ryde-user');
   }, [user]);
+
+  useEffect(() => {
+    sessionStorage.setItem('ryde-pickup', pickup);
+    sessionStorage.setItem('ryde-destination', destination);
+    sessionStorage.setItem('ryde-pickup-coords', JSON.stringify(pickupCoords));
+    sessionStorage.setItem('ryde-dest-coords', JSON.stringify(destCoords));
+    sessionStorage.setItem('ryde-primary-ride', JSON.stringify(primaryRide));
+    sessionStorage.setItem('ryde-booking-status', bookingStatus || '');
+  }, [pickup, destination, pickupCoords, destCoords, primaryRide, bookingStatus]);
 
   const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark');
 

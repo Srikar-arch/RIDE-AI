@@ -8,9 +8,9 @@ const BOT_RESPONSES = {
   ola:         "Ola has competitive pricing and a wide fleet including outstation options. They often have good deals for regular users.",
   rapido:      "Rapido specializes in bike taxis and autos, making them super fast for short distances. Great for budget-conscious riders!",
   backup:      "The Double Booking system books 2 rides simultaneously — a Primary and a Backup. If your primary gets cancelled, you can instantly activate the backup. You're always in control!",
-  safe:        "RYDE AI never cancels, switches, or books anything without your explicit confirmation. All actions go through a confirmation popup.",
+  safe:        "Ryde never cancels, switches, or books anything without your explicit confirmation. All actions go through a confirmation popup.",
   compare:     "I compare Uber, Ola, and Rapido in real-time and rank them based on your priority — cheapest or fastest. You see all details before booking.",
-  default:     "I'm your RYDE AI assistant! I can help you with:\n• Price questions\n• Ride comparisons\n• Cancellation policies\n• The Double Booking feature\n\nJust ask away! 😊",
+  default:     "I'm your Ryde assistant! I can help you with:\n• Price questions\n• Ride comparisons\n• Cancellation policies\n• The Double Booking feature\n\nJust ask away! 😊",
 };
 
 function getBotResponse(msg) {
@@ -36,7 +36,7 @@ const QUICK_QUESTIONS = [
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { id: 1, role: 'bot', text: "Hi! I'm RYDE AI Assistant 🤖\n\nI can answer questions about pricing, rides, and policies. What would you like to know?" },
+    { id: 1, role: 'bot', text: "Hi! I'm Ryde Assistant 🤖\n\nI can answer questions about pricing, rides, and policies. What would you like to know?" },
   ]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -106,7 +106,7 @@ export default function ChatBot() {
               <div style={{ display:'flex', alignItems:'center', gap:10 }}>
                 <div style={{ fontSize:'1.4rem' }}>🤖</div>
                 <div>
-                  <div style={{ fontWeight:700, fontSize:'0.9rem' }}>RYDE AI Assistant</div>
+                  <div style={{ fontWeight:700, fontSize:'0.9rem' }}>Ryde Assistant</div>
                   <div style={{ fontSize:'0.7rem', opacity:0.8 }}>Always here to help</div>
                 </div>
               </div>

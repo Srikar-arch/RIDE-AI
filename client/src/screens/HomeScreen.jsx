@@ -155,6 +155,20 @@ export default function HomeScreen({ onNavigate }) {
 
           {/* Pickup */}
           <div ref={pickupWrapperRef} style={{ position: 'relative', marginBottom: 12 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <div className="section-label" style={{ margin: 0 }}>📍 {t('pickup_loc')}</div>
+              <button 
+                onClick={detectGPS} 
+                disabled={gpsLoading}
+                style={{ 
+                  background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.3)', 
+                  color: 'var(--neon-green)', padding: '4px 12px', borderRadius: 'var(--radius-full)',
+                  fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6
+                }}
+              >
+                {gpsLoading ? '⏳ Detecting...' : '🎯 Use My Current Location'}
+              </button>
+            </div>
             <div className="input-group">
               <span className="input-icon" style={{ color: 'var(--neon-green)' }}>📍</span>
               <input
@@ -171,18 +185,6 @@ export default function HomeScreen({ onNavigate }) {
                 }}
                 onBlur={() => setTimeout(() => setShowPickupDropdown(false), 250)}
               />
-              <button
-                onClick={detectGPS}
-                disabled={gpsLoading}
-                style={{
-                  position:'absolute', right:14, top:'50%', transform:'translateY(-50%)',
-                  background:'none', border:'none', cursor:'pointer', fontSize:'1.1rem',
-                  color: gpsLoading ? 'var(--text-muted)' : 'var(--neon-blue)',
-                }}
-                title="Detect current location"
-              >
-                {gpsLoading ? '⏳' : '🎯'}
-              </button>
             </div>
           </div>
 
@@ -346,12 +348,12 @@ export default function HomeScreen({ onNavigate }) {
           document.body
         )
       }
-      {showDestDropdown && destSuggestions.length > 0 && destRect &&
-        createPortal(
-          <SuggestionDropdown items={destSuggestions} onSelect={selectDest} anchorRect={destRect} />,
-          document.body
-        )
-      }
+        {showDestDropdown && destSuggestions.length > 0 && destRect &&
+          createPortal(
+            <SuggestionDropdown items={destSuggestions} onSelect={selectDest} anchorRect={destRect} />,
+            document.body
+          )
+        }
     </div>
   );
 }
@@ -360,52 +362,70 @@ export default function HomeScreen({ onNavigate }) {
 function SuggestionDropdown({ items, onSelect, anchorRect }) {
   if (!anchorRect) return null;
 
-  const top = anchorRect.bottom + window.scrollY + 4;
-  const left = anchorRect.left + window.scrollX;
-  const width = anchorRect.width;
-
   return (
     <div style={{
       position: 'fixed',
-      top: anchorRect.bottom + 4,
+      top: anchorRect.bottom + 8,
       left: anchorRect.left,
-      width: width,
-      background: 'var(--bg-secondary)',
-      border: '1.5px solid var(--neon-purple)',
-      borderRadius: 'var(--radius-md)',
+      width: anchorRect.width,
+      background: 'rgba(15, 15, 35, 0.95)',
+      backdropFilter: 'blur(24px)',
+      border: '1px solid rgba(139, 92, 246, 0.3)',
+      borderRadius: '20px',
       overflow: 'hidden',
       zIndex: 9999,
-      boxShadow: '0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.2)',
-      backdropFilter: 'blur(20px)',
+      boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(139, 92, 246, 0.1)',
+      animation: 'dropdownIn 0.2s ease-out forwards'
     }}>
+      <style>{`
+        @keyframes dropdownIn {
+          from { opacity: 0; transform: translateY(-10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+      <div style={{ padding: '12px 16px', fontSize: '0.7rem', color: 'var(--text-muted)', borderBottom: '1px solid rgba(255,255,255,0.05)', background: 'rgba(255,255,255,0.02)' }}>
+        🔍 SUGGESTED LOCATIONS
+      </div>
       {items.map((item, i) => (
         <button
           key={i}
-          // onMouseDown fires BEFORE onBlur, so the dropdown stays open long enough to register the click
           onMouseDown={e => { e.preventDefault(); onSelect(item); }}
           style={{
             width: '100%',
             textAlign: 'left',
-            padding: '13px 16px',
+            padding: '14px 18px',
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            color: 'var(--text-primary)',
-            fontSize: '0.85rem',
-            borderBottom: i < items.length - 1 ? '1px solid var(--border)' : 'none',
-            fontFamily: 'var(--font)',
             display: 'flex',
             alignItems: 'center',
-            gap: 10,
-            transition: 'background 0.15s',
+            gap: 14,
+            transition: 'all 0.2s',
+            borderBottom: i < items.length - 1 ? '1px solid rgba(255,255,255,0.03)' : 'none',
           }}
-          onMouseEnter={e => e.currentTarget.style.background = 'rgba(139,92,246,0.12)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'none'}
+          onMouseEnter={e => {
+            e.currentTarget.style.background = 'rgba(139, 92, 246, 0.1)';
+            e.currentTarget.style.paddingLeft = '22px';
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.background = 'none';
+            e.currentTarget.style.paddingLeft = '18px';
+          }}
         >
-          <span style={{ color: 'var(--neon-purple)', fontSize: '1rem', flexShrink: 0 }}>📍</span>
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {item.display}
-          </span>
+          <div style={{ 
+            width: 32, height: 32, borderRadius: '10px', background: 'rgba(139,92,246,0.15)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem'
+          }}>
+            📍
+          </div>
+          <div style={{ overflow: 'hidden' }}>
+            <div style={{ color: 'var(--text-primary)', fontSize: '0.9rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {item.display.split(',')[0]}
+            </div>
+            <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {item.display.split(',').slice(1).join(',')}
+            </div>
+          </div>
         </button>
       ))}
     </div>
